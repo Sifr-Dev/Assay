@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assay fixture: intentionally broken</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .too-wide {
+        width: 1500px;
+        padding: 8px;
+        background: #e8e8e8;
+      }
+      .low-contrast {
+        color: #f2f2f2;
+        background: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <span class="brand">Assay fixture</span>
+    </header>
+    <div id="content">
+      <h1>Intentionally broken page</h1>
+      <p class="low-contrast">This text has insufficient contrast.</p>
+      <div class="too-wide">This block is wider than the viewport.</div>
+      <img src="/pixel.svg" width="16" height="16" />
+      <p><a href="/missing-page.html">Link to a missing page</a> and <a href="#absent">a missing fragment</a>.</p>
+    </div>
+    <footer>
+      <p>Used only by tests that prove each check can fail.</p>
+    </footer>
+    <script>
+      console.error("fixture: intentional console error");
+    </script>
+  </body>
+</html>

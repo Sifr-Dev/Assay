@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assay fixture: about</title>
+    <meta name="description" content="About the Assay static fixture." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <span class="brand">Assay fixture</span>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/about.html" aria-current="page">About</a></li>
+          <li><a href="/docs.html">Docs</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="content">
+      <h1>About the fixture</h1>
+      <p>
+        These pages are intentionally boring: no analytics, no remote assets and no
+        tracking scripts. The clean pages must pass every check; a separate
+        <code>broken.html</code> page exists only for detection tests and is excluded
+        from the fixture profile.
+      </p>
+      <h2>Deterministic by design</h2>
+      <p>
+        The static server reads files from <code>fixtures/site</code>. API responses are
+        declared inline in <code>assay.config.json</code> so contract checks do not
+        depend on an external service.
+      </p>
+    </main>
+    <footer>
+      <p>Assay fixture, served from disk. <a href="/">Back to overview</a>.</p>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>

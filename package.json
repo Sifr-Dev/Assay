@@ -1,0 +1,57 @@
+{
+  "name": "@sifr/assay",
+  "version": "0.1.0",
+  "description": "Browser, accessibility, link and contract checks with machine-readable reports",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mohamed Salahi <264395179+mohamedsalahi@users.noreply.github.com>",
+  "homepage": "https://github.com/Sifr-Dev/Assay",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sifr-Dev/Assay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sifr-Dev/Assay/issues"
+  },
+  "keywords": [
+    "playwright",
+    "accessibility",
+    "axe-core",
+    "web-vitals",
+    "junit",
+    "contract-testing",
+    "bun"
+  ],
+  "bin": {
+    "assay": "./src/cli.ts"
+  },
+  "files": [
+    "src",
+    "fixtures",
+    "assay.config.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "assay": "bun run src/cli.ts",
+    "assay:fixture": "bun run src/cli.ts run --profile fixture",
+    "assay:contract": "bun run src/cli.ts contract --profile fixture",
+    "assay:links": "bun run src/cli.ts links --profile fixture",
+    "assay:live": "bun run src/cli.ts run --profile live",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "ci": "bun run typecheck && bun test"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.3",
+    "playwright": "^1.55.0-alpha-2025-01-06",
+    "zod": "^4.1.0-canary.20250709T185023"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.20",
+    "typescript": "^5.9.2"
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assay fixture: docs</title>
+    <meta name="description" content="Command reference for the Assay fixture." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <span class="brand">Assay fixture</span>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/docs.html" aria-current="page">Docs</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="content">
+      <h1>Command reference</h1>
+      <h2 id="commands">Commands</h2>
+      <dl>
+        <dt><code>assay run</code></dt>
+        <dd>Run every enabled page check for the selected profile.</dd>
+        <dt><code>assay a11y</code></dt>
+        <dd>Run only the axe-core accessibility checks.</dd>
+        <dt><code>assay links</code></dt>
+        <dd>Crawl same-origin anchors and report non-success responses.</dd>
+        <dt><code>assay contract</code></dt>
+        <dd>Assert HTTP responses and OpenAPI response schemas.</dd>
+        <dt><code>assay report</code></dt>
+        <dd>Re-render JUnit, JSON and Markdown from a saved result.</dd>
+      </dl>
+      <p><a href="/">Return to the overview</a>.</p>
+    </main>
+    <footer>
+      <p>Assay fixture, served from disk.</p>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>
