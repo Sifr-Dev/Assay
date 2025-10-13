@@ -38,4 +38,5 @@ jobs:
         with:
           name: assay-live-report
           path: .assay/live/
+          include-hidden-files: true
           retention-days: 7
