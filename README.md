@@ -277,8 +277,9 @@ FAIL fixture-broken /broken.html [desktop] links: 1 broken internal link, 1 miss
 
 ### Optional live run
 
-`bun run assay live` against `https://sifr.is-a.dev` on 2025-01-06. The target
-is marked `optional: true`, and this run is not part of required CI:
+`bun run assay:live` (equivalently, `bun run assay run --profile live`) against
+`https://sifr.is-a.dev` on 2025-01-06. The target is marked `optional: true`,
+and this run is not part of required CI:
 
 ```
 target live-site
