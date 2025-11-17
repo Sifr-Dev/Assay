@@ -226,7 +226,7 @@ target fixture
 target fixture: pass
 
 61 checks: 61 passed, 0 failed, 0 skipped; 7 pages; 5.86s
-reports: /home/sifr/Workspaces/Sifr-Dev-Engineering-Renaissance/new-projects/assay/.assay/fixture/results.json, /home/sifr/Workspaces/Sifr-Dev-Engineering-Renaissance/new-projects/assay/.assay/fixture/junit.xml, /home/sifr/Workspaces/Sifr-Dev-Engineering-Renaissance/new-projects/assay/.assay/fixture/report.md
+reports: .assay/fixture/results.json, .assay/fixture/junit.xml, .assay/fixture/report.md
 ```
 
 The seven pages are six browser page/viewport combinations plus one contract
