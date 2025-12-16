@@ -1,5 +1,11 @@
 # Assay
 
+**English** | [العربية](README.ar.md)
+
+<p align="center">
+  <img src="assets/negative-mark.svg" width="64" height="64" alt="Negative mark">
+</p>
+
 [![CI](https://github.com/Sifr-Dev/Assay/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Assay/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -360,6 +366,7 @@ toolkit's CI.
 ## Repository layout
 
 ```
+assets/             Negative mark referenced by both READMEs
 src/
   cli.ts            argument parsing, progress output, exit codes
   config.ts         Zod schema, profile resolution, precedence
