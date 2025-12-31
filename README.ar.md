@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # Assay
 
 [**English**](README.md) | **العربية**
@@ -407,3 +409,5 @@ assay.config.json   working config with fixture, broken and live profiles
 ## الترخيص
 
 MIT © 2026 Mohamed Salahi. راجع [LICENSE](LICENSE).
+
+</div>
