@@ -2,18 +2,18 @@
 
 # Assay
 
-[**English**](README.md) | **العربية**
-
-<p align="center">
-  <img src="assets/negative-mark.svg" width="64" height="64" alt="شعار Negative">
-</p>
-
 [![CI](https://github.com/Sifr-Dev/Assay/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Assay/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Assay مجموعة أدوات مبنية بـ Bun وTypeScript تشغّل Playwright مقابل خادم
-ملفات ثابتة تجريبي محلي أو موقع حقيقي، وتنفّذ فحوصات المتصفح وإمكانية الوصول
-والروابط وعقود واجهات API، ثم تكتب تقارير بصيغ JUnit XML وJSON وMarkdown.
+[**English**](README.md) | **العربية**
+
+فحوص متصفح قابلة للتكرار تشغّلها في CI. يقود Assay أداة Playwright على خادم
+تجريبي محلي أو موقع حقيقي، ويفحص عنوان الصفحة والمعالم الدلالية وأخطاء الطرفية
+والفيض الأفقي وإمكانية الوصول (axe-core) والروابط الداخلية ومؤشرات الويب
+الحيوية وعقود API. يكتب تقارير JUnit XML وJSON وMarkdown، ولكل فحص معرّف ثابت
+ورموز خروج حتمي.
+
+يتطلب Bun بإصدار 1.2 أو أحدث وChromium لـ Playwright.
 
 الأداة مصمّمة لفحوصات قابلة للتكرار لا للوحات المعلومات: كل تشغيل له رمز خروج
 حتمي، وكل فحص له معرّف ثابت، ويمكن استهلاك المخرجات من CI أو من الطرفية أو من
@@ -38,22 +38,45 @@ Assay مجموعة أدوات مبنية بـ Bun وTypeScript تشغّل Playwr
 
 ## المتطلبات
 
-- [Bun](https://bun.sh) الإصدار 1.2 أو أحدث (طُوّر باستخدام 1.4.4)
+- [Bun](https://bun.sh) الإصدار 1.2 أو أحدث
 - Chromium الخاص بـ Playwright: `bunx playwright install chromium`
 
 لا توجد خطوة بناء. يشغّل Bun مصادر TypeScript مباشرة.
 
+## التثبيت
+
+من المصدر:
+
+```sh
+git clone https://github.com/Sifr-Dev/Assay.git
+cd Assay
+bun install
+bunx playwright install chromium
+```
+
 ## البدء السريع
 
 ```sh
-bun install
-bunx playwright install chromium
 bun run assay run --profile fixture
 ```
 
 يبدأ الملف الشخصي `fixture` المضمّن خادمًا محليًا للملفات الثابتة على منفذ
 عابر، ويقدّم `fixtures/site`، وينفّذ كل فحص مفعّل على ثلاث صفحات عند إطاري
 عرض للحاسوب والجوال. كما يختبر واجهة API الوهمية المضمّنة عبر مشغّل العقود.
+
+```text
+target fixture
+  / [desktop]
+  /about.html [desktop]
+  /docs.html [desktop]
+  / [mobile]
+  /about.html [mobile]
+  /docs.html [mobile]
+target fixture: pass
+
+61 checks: 61 passed, 0 failed, 0 skipped; 7 pages; 5.86s
+reports: .assay/fixture/results.json, .assay/fixture/junit.xml, .assay/fixture/report.md
+```
 
 ## واجهة سطر الأوامر
 
@@ -215,29 +238,9 @@ bun run assay report --input .assay/fixture/results.json --out /tmp/assay-report
 و`allOf` و`oneOf` و`anyOf` و`minimum` و`maximum` و`minItems` و`minLength`
 و`pattern`). ولا تُحلّ سوى المراجع `#/...` داخل المستند نفسه.
 
-## مخرجات حقيقية
+## المخرجات
 
-### تشغيل fixture
-
-`bun run assay run --profile fixture` مقابل الموقع الثابت وواجهة API الوهمية
-المضمّنين:
-
-```text
-target fixture
-  / [desktop]
-  /about.html [desktop]
-  /docs.html [desktop]
-  / [mobile]
-  /about.html [mobile]
-  /docs.html [mobile]
-target fixture: pass
-
-61 checks: 61 passed, 0 failed, 0 skipped; 7 pages; 5.86s
-reports: .assay/fixture/results.json, .assay/fixture/junit.xml, .assay/fixture/report.md
-```
-
-الصفحات السبع هي ست تركيبات صفحة/إطار عرض في المتصفح بالإضافة إلى صفحة عقد
-واحدة. أما تشغيل العقود وحده فأصغر:
+أما تشغيل العقود وحده فأصغر:
 
 ```console
 $ bun run assay contract --profile fixture --verbose
@@ -285,7 +288,7 @@ FAIL fixture-broken /broken.html [desktop] links: 1 broken internal link, 1 miss
 ### تشغيل حقيقي اختياري
 
 `bun run assay:live` (أو ما يعادله `bun run assay run --profile live`) مقابل
-`https://sifr.is-a.dev` بتاريخ 2025-01-06. الهدف موسوم بـ `optional: true`،
+`https://sifr.is-a.dev`. الهدف موسوم بـ `optional: true`،
 وهذا التشغيل ليس جزءًا من CI الإلزامي:
 
 ```text
@@ -367,7 +370,7 @@ bun test            # 58 tests across 8 files
 ## بنية المستودع
 
 ```text
-assets/             Negative mark referenced by both READMEs
+assets/             شعار يستخدمه ملفا README
 src/
   cli.ts            argument parsing, progress output, exit codes
   config.ts         Zod schema, profile resolution, precedence
@@ -408,6 +411,6 @@ assay.config.json   working config with fixture, broken and live profiles
 
 ## الترخيص
 
-MIT © 2026 Mohamed Salahi. راجع [LICENSE](LICENSE).
+MIT © 2026 Mohamed Salahy. راجع [LICENSE](LICENSE).
 
 </div>
