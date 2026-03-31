@@ -1,19 +1,19 @@
 # Assay
 
-**English** | [العربية](README.ar.md)
-
-<p align="center">
-  <img src="assets/negative-mark.svg" width="64" height="64" alt="Negative mark">
-</p>
-
 [![CI](https://github.com/Sifr-Dev/Assay/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Assay/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Assay is a Bun + TypeScript toolkit that drives Playwright against a local
-fixture server or a real site, runs browser, accessibility, link and API
-contract checks, and writes JUnit XML, JSON and Markdown reports.
+**English** | [العربية](README.ar.md)
 
-It is built for repeatable checks rather than a dashboard: every run has a
+Repeatable browser checks you can run in CI. Assay drives Playwright against a
+local fixture server or a real site and checks the page title, landmarks,
+console errors, horizontal overflow, accessibility (axe-core), internal links,
+web vitals and API contracts. It writes JUnit XML, JSON and Markdown reports, and
+every check has a stable id and a deterministic exit code.
+
+Requires Bun 1.2 or newer and Chromium for Playwright.
+
+Assay is built for repeatable checks rather than a dashboard: every run has a
 deterministic exit code, every check has a stable id, and the output can be
 consumed by CI, a terminal, or a script.
 
@@ -35,16 +35,25 @@ Checks are enabled per target, with profile and default fallbacks.
 
 ## Requirements
 
-- [Bun](https://bun.sh) 1.2 or newer (developed with 1.4.4)
+- [Bun](https://bun.sh) 1.2 or newer
 - Chromium for Playwright: `bunx playwright install chromium`
 
 There is no build step. Bun runs the TypeScript sources directly.
 
+## Install
+
+From source:
+
+```sh
+git clone https://github.com/Sifr-Dev/Assay.git
+cd Assay
+bun install
+bunx playwright install chromium
+```
+
 ## Quick start
 
 ```sh
-bun install
-bunx playwright install chromium
 bun run assay run --profile fixture
 ```
 
@@ -52,6 +61,20 @@ The checked-in `fixture` profile starts a local static server on an ephemeral
 port, serves `fixtures/site`, and runs every enabled check against three pages
 at desktop and mobile viewports. It also exercises the inline mock API through
 the contract runner.
+
+```
+target fixture
+  / [desktop]
+  /about.html [desktop]
+  /docs.html [desktop]
+  / [mobile]
+  /about.html [mobile]
+  /docs.html [mobile]
+target fixture: pass
+
+61 checks: 61 passed, 0 failed, 0 skipped; 7 pages; 5.86s
+reports: .assay/fixture/results.json, .assay/fixture/junit.xml, .assay/fixture/report.md
+```
 
 ## CLI
 
@@ -214,29 +237,9 @@ validated against the documented schema (a practical subset: `$ref`, `type`,
 `oneOf`, `anyOf`, `minimum`, `maximum`, `minItems`, `minLength`, `pattern`).
 Only same-document `#/...` refs are resolved.
 
-## Real output
+## Output
 
-### Fixture run
-
-`bun run assay run --profile fixture` against the checked-in static site and
-mock API:
-
-```
-target fixture
-  / [desktop]
-  /about.html [desktop]
-  /docs.html [desktop]
-  / [mobile]
-  /about.html [mobile]
-  /docs.html [mobile]
-target fixture: pass
-
-61 checks: 61 passed, 0 failed, 0 skipped; 7 pages; 5.86s
-reports: .assay/fixture/results.json, .assay/fixture/junit.xml, .assay/fixture/report.md
-```
-
-The seven pages are six browser page/viewport combinations plus one contract
-page. Contract-only runs are smaller:
+Contract-only runs are smaller:
 
 ```
 $ bun run assay contract --profile fixture --verbose
@@ -284,8 +287,8 @@ FAIL fixture-broken /broken.html [desktop] links: 1 broken internal link, 1 miss
 ### Optional live run
 
 `bun run assay:live` (equivalently, `bun run assay run --profile live`) against
-`https://sifr.is-a.dev` on 2025-01-06. The target is marked `optional: true`,
-and this run is not part of required CI:
+`https://sifr.is-a.dev`. The target is marked `optional: true`, and this run is
+not part of required CI:
 
 ```
 target live-site
@@ -366,7 +369,7 @@ toolkit's CI.
 ## Repository layout
 
 ```
-assets/             Negative mark referenced by both READMEs
+assets/             mark referenced by both READMEs
 src/
   cli.ts            argument parsing, progress output, exit codes
   config.ts         Zod schema, profile resolution, precedence
@@ -409,4 +412,4 @@ assay.config.json   working config with fixture, broken and live profiles
 
 ## License
 
-MIT © 2026 Mohamed Salahi. See [LICENSE](LICENSE).
+MIT © 2026 Mohamed Salahy. See [LICENSE](LICENSE).
