@@ -1,5 +1,13 @@
 <div dir="rtl" align="right">
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
+    <img src="assets/banner-dark.png" alt="Sifr" width="720">
+  </picture>
+</p>
+
 # Assay
 
 [![CI](https://github.com/Sifr-Dev/Assay/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Assay/actions/workflows/ci.yml)
@@ -7,45 +15,30 @@
 
 [**English**](README.md) | **العربية**
 
-فحوص متصفح قابلة للتكرار تشغّلها في CI. يقود Assay أداة Playwright على خادم
-تجريبي محلي أو موقع حقيقي، ويفحص عنوان الصفحة والمعالم الدلالية وأخطاء الطرفية
-والفيض الأفقي وإمكانية الوصول (axe-core) والروابط الداخلية ومؤشرات الويب
-الحيوية وعقود API. يكتب تقارير JUnit XML وJSON وMarkdown، ولكل فحص معرّف ثابت
-ورموز خروج حتمي.
+Assay أداة سطر أوامر لفحص صفحات الويب. تعطى ملف إعدادات بصيغة JSON وقائمة
+مسارات، فيفتح كل صفحة داخل Chromium وينفّذ الفحوص المفعّلة، ثم يكتب تقارير
+يمكن قراءتها آليًا ويخرج برمز حالة تعتمده خطوط CI. ويستطيع Assay تشغيل خادم
+ملفات ثابتة وواجهات API وهمية بنفسه، فتُجرى الفحوص نفسها محليًا دون شبكة.
 
-يتطلب Bun بإصدار 1.2 أو أحدث وChromium لـ Playwright.
+تغطي الفحوص ما لا تراه اختبارات الوحدة: عنوان المستند بعد التصيير، وبنية
+المعالم الدلالية، وأخطاء الطرفية، والفيض الأفقي عند عرض إطار حقيقي، وقواعد
+WCAG عبر axe-core، وأهداف الروابط الداخلية، وميزانيتي LCP وCLS المخبريتين،
+ولقطة شاشة كاملة، وعقود HTTP بما فيها مخططات استجابة OpenAPI.
 
-الأداة مصمّمة لفحوصات قابلة للتكرار لا للوحات المعلومات: كل تشغيل له رمز خروج
-حتمي، وكل فحص له معرّف ثابت، ويمكن استهلاك المخرجات من CI أو من الطرفية أو من
-سكربت.
-
-## ما الذي يفحصه
-
-| الفحص | المعرّف | يفشل عندما |
-| --- | --- | --- |
-| عنوان المستند | `title` | يكون العنوان فارغًا، أو يختلف عن `expectedTitle` عند ضبطه. |
-| المعالم الدلالية | `landmarks` | يكون معلم مطلوب (`main` افتراضيًا) مفقودًا. |
-| أخطاء الطرفية | `console` | تسجّل الصفحة خطأ في الطرفية أو تطرح استثناءً غير مُلتقط. |
-| التجاوز الأفقي | `overflow` | يتجاوز `scrollWidth` عرض إطار العرض بأكثر من 1 بكسل. |
-| إمكانية الوصول | `a11y` | يبلّغ axe-core عن مخالفة WCAG 2.0/2.1 من المستوى A/AA. |
-| الروابط الداخلية | `links` | يكون رابط داخلي غير قابل للوصول أو هدف مقطع في الصفحة نفسها مفقودًا. |
-| مؤشرات الويب الحيوية | `vitals.lcp`، `vitals.cls` | يتجاوز LCP أو CLS الميزانية المضبوطة. |
-| لقطة الشاشة | `screenshot` | يتعذّر كتابة لقطة الشاشة كاملة الصفحة. |
-| عقد API | `contract.*` | لا يطابق رمز حالة HTTP أو ترويسة أو مؤشر JSON أو سلسلة داخل الجسم أو مخطط استجابة OpenAPI. |
-
-تُفعَّل الفحوصات لكل هدف، مع الرجوع إلى الملف الشخصي (profile) ثم القيم
-الافتراضية.
+الأداة موجّهة إلى من يحتاج بوابة واحدة حتمية لبنية الصفحات وانحدارات إمكانية
+الوصول والمسارات المعطوبة، مع مخرجات JUnit تندمج في عارض اختبارات CI القائم.
+ليست خدمة مراقبة، ولا تحتفظ بتاريخ؛ كل تشغيل ينتج ملفًا على القرص.
 
 ## المتطلبات
 
-- [Bun](https://bun.sh) الإصدار 1.2 أو أحدث
-- Chromium الخاص بـ Playwright: `bunx playwright install chromium`
+- [Bun](https://bun.sh) بالإصدار 1.2 أو أحدث. تعتمد الأداة وخادم الملفات على
+  واجهات Bun مباشرة، ويُطوَّر المستودع والاختبارات على Bun 1.4.
+- Chromium الخاص بـ Playwright. يشغّل Assay Chromium عبر حزمة `playwright`.
+- لا يلزم Node أثناء التشغيل.
 
-لا توجد خطوة بناء. يشغّل Bun مصادر TypeScript مباشرة.
+## التثبيت من المستودع
 
-## التثبيت
-
-من المصدر:
+لا تتوفر Assay على أي سجل حزم. ثبّتها من المصدر:
 
 ```sh
 git clone https://github.com/Sifr-Dev/Assay.git
@@ -54,17 +47,22 @@ bun install
 bunx playwright install chromium
 ```
 
+لا توجد خطوة بناء. يشغّل Bun مصادر TypeScript مباشرة، ومدخل `bin` يشير إلى
+`src/cli.ts`.
+
 ## البدء السريع
+
+يضم المستودع موقعًا ثابتًا نظيفًا وصفحة معطوبة. يبدأ الملف الشخصي `fixture`
+خادمًا محليًا على منفذ عابر، ويقدّم الصفحات النظيفة عند إطاري عرض للحاسوب
+والجوال، ويمرّر مسارَي API وهميين عبر مشغّل العقود.
 
 ```sh
 bun run assay run --profile fixture
 ```
 
-يبدأ الملف الشخصي `fixture` المضمّن خادمًا محليًا للملفات الثابتة على منفذ
-عابر، ويقدّم `fixtures/site`، وينفّذ كل فحص مفعّل على ثلاث صفحات عند إطاري
-عرض للحاسوب والجوال. كما يختبر واجهة API الوهمية المضمّنة عبر مشغّل العقود.
-
 ```text
+$ bun run assay run --profile fixture
+$ bun run src/cli.ts run --profile fixture
 target fixture
   / [desktop]
   /about.html [desktop]
@@ -74,205 +72,26 @@ target fixture
   /docs.html [mobile]
 target fixture: pass
 
-61 checks: 61 passed, 0 failed, 0 skipped; 7 pages; 5.86s
+61 checks: 61 passed, 0 failed, 0 skipped; 7 pages; 6.05s
 reports: .assay/fixture/results.json, .assay/fixture/junit.xml, .assay/fixture/report.md
 ```
 
-## واجهة سطر الأوامر
-
-```text
-assay run       [--config <path>] [--profile <name>] [--out <dir>] [--verbose]
-assay a11y      [--config <path>] [--profile <name>] [--out <dir>]
-assay links     [--config <path>] [--profile <name>] [--out <dir>]
-assay contract  [--config <path>] [--profile <name>] [--out <dir>]
-assay report    --input <results.json> [--out <dir>]
-assay --help | --version
-```
-
-| الخيار | المعنى |
-| --- | --- |
-| `--config <path>` | ملف الإعدادات. القيمة الافتراضية `assay.config.json`. |
-| `--profile <name>` | الملف الشخصي المراد تنفيذه. مطلوب عندما يعرّف الإعداد أكثر من ملف شخصي. |
-| `--out <dir>` | مجلد التقارير. يتجاوز `reportDir` الخاص بالملف الشخصي. |
-| `--input <path>` | ملف JSON للنتائج من أجل `assay report`. القيمة الافتراضية `.assay/results.json`. |
-| `--verbose` | طباعة الفحوصات الناجحة إلى جانب الفاشلة. |
-
-رموز الخروج:
-
-| الرمز | المعنى |
-| ---: | --- |
-| `0` | اكتمل التشغيل ولم يفشل أي فحص. التخطي لا يفشل التشغيل. |
-| `1` | فشل فحص واحد على الأقل أو هدف واحد على الأقل. |
-| `2` | خطأ في الاستخدام أو الإعدادات أو وقت التشغيل. |
-
-أمثلة:
+ينتهي التشغيل بالرمز `0`، وتُكتب التقارير الثلاثة تحت `.assay/fixture/`.
+ويمكن فحص كل سطح على حدة:
 
 ```sh
 bun run assay a11y --profile fixture
 bun run assay links --profile fixture
 bun run assay contract --profile fixture
-bun run assay run --profile live --out .assay/live
-bun run assay report --input .assay/fixture/results.json --out /tmp/assay-report
 ```
 
-يشغّل `a11y` أداة axe فقط، ويجري `links` زحفًا عبر HTTP على الروابط الداخلية
-من الأصل نفسه، ويشغّل `contract` حالات العقود فقط. أما `run` فينفّذ فحوصات
-المتصفح المفعّلة للهدف، وحالات العقد أيضًا عندما يملك الهدف كتلة `contract`.
+يقدّم الملف الشخصي `broken` صفحة واحدة تجمع معلمًا مفقودًا وخطأ في الطرفية
+وفيضًا أفقيًا ومخالفتَي axe ورابطًا داخليًا معطوبًا وهدف مقطع مفقودًا. يخرج
+بالرمز `1`:
 
-## الإعدادات
-
-يقرأ Assay ملف JSON يتحقق منه باستخدام Zod. تُرفض الحقول غير المعروفة حتى لا
-يؤدي خطأ مطبعي إلى تعطيل فحص بصمت. ملف
-[`assay.config.json`](assay.config.json) المضمّن مثال كامل وعامل.
-
-### المستوى الأعلى
-
-```json
-{
-  "version": 1,
-  "defaults": {},
-  "targets": [],
-  "profiles": {}
-}
-```
-
-يجب أن تكون قيمة `version` مساوية لـ `1`. ويحتاج `targets` إلى مدخل واحد على
-الأقل. ويربط `profiles` اسم الملف الشخصي بتحديد وتجاوزات.
-
-### القيم الافتراضية
-
-| الحقل | القيمة الافتراضية | ملاحظات |
-| --- | --- | --- |
-| `timeoutMs` | `30000` | لكل عملية تنقل ولكل طلب HTTP. |
-| `retries` | `1` | محاولات إضافية بعد الأولى، من 0 إلى 10. |
-| `retryDelayMs` | `500` | التأخير الأساسي للتراجع الأسي المحدود. |
-| `viewports` | حاسوب 1280×800، جوال 390×844 | تُطبَّق عندما لا يضبطها الملف الشخصي أو الهدف. |
-| `checks` | جميعها مفعّلة | راجع جدول الفحوصات أعلاه. |
-| `budgets` | `{ "lcpMs": 2500, "cls": 0.1 }` | يمكن حذف أي مفتاح لتخطي تلك الميزانية. |
-| `links` | `{ "maxPages": 25, "maxDepth": 2, "concurrency": 4 }` | يُستخدم في زحف `links`. |
-| `requiredLandmarks` | `["main"]` | أسماء أو محدّدات CSS خام. |
-| `reportDir` | `.assay` | نسبةً إلى ملف الإعدادات. |
-
-### الأهداف
-
-```json
-{
-  "name": "fixture",
-  "baseUrl": "http://127.0.0.1:4173",
-  "paths": ["/", "/about.html"],
-  "viewports": [{ "name": "desktop", "width": 1280, "height": 800 }],
-  "checks": { "screenshot": false },
-  "budgets": { "lcpMs": 2500, "cls": 0.1 },
-  "retries": 1,
-  "timeoutMs": 30000,
-  "optional": false,
-  "expectedTitle": "Optional exact title",
-  "requiredLandmarks": ["main", "nav"],
-  "serve": { "root": "./fixtures/site", "port": 0, "routes": [] },
-  "contract": { "openapi": "./fixtures/openapi.json", "cases": [] }
-}
-```
-
-- يجب أن يكون `baseUrl` عنوان URL مطلقًا، ويجب أن تبدأ `paths` بالشرطة المائلة `/`.
-- تعني `optional: true` أن الهدف غير القابل للوصول يُبلَّغ عنه كمتخطّى بدلًا من
-  فاشل. وهكذا يبقى هدف الموقع الحقيقي خارج مسار CI الإلزامي.
-- يبدأ `serve.port: 0` الخادم الثابت على منفذ عابر ويعيد كتابة عنوان الهدف إلى
-  المنفذ الفعلي. أما مع منفذ غير صفري فيجب أن يطابق المنفذ قيمة `baseUrl`.
-- يضيف `serve.routes` نقاط نهاية وهمية مضمّنة قبل البحث في نظام الملفات. لكل
-  مسار الحقول `path` و`method` و`status` و`body` أو `json`، وترويسات اختيارية
-  `headers`.
-- `contract.openapi` مسار ملف يُحلّ نسبةً إلى ملف الإعدادات.
-
-### الملفات الشخصية
-
-```json
-{
-  "fixture": {
-    "targets": ["fixture"],
-    "reportDir": ".assay/fixture",
-    "retries": 1,
-    "timeoutMs": 30000,
-    "viewports": [{ "name": "desktop", "width": 1280, "height": 800 }],
-    "checks": { "a11y": true },
-    "budgets": { "lcpMs": 2500 },
-    "requiredLandmarks": ["main"]
-  }
-}
-```
-
-ترتيب حل القيم في `viewports` و`retries` و`timeoutMs` و`budgets`
-و`requiredLandmarks` هو **الهدف ← الملف الشخصي ← القيم الافتراضية**. وتُدمَج
-`checks` دمجًا سطحيًا بالترتيب نفسه، فيمكن للهدف تعطيل فحص واحد دون إعادة ذكر
-البقية.
-
-يوفّر المستودع ثلاثة ملفات شخصية:
-
-| الملف الشخصي | الهدف | الغرض |
-| --- | --- | --- |
-| `fixture` | `fixture` | التشغيل المحلي الإلزامي: ثلاث صفحات وإطارا عرض وعقد API وهمي. |
-| `broken` | `fixture-broken` | عرض فشل مقصود: معلم مفقود وخطأ في الطرفية وتجاوز أفقي ومخالفات axe وروابط معطوبة. يخرج بالرمز `1`. |
-| `live` | `live-site` | تشغيل شبكي حقيقي اختياري على `https://sifr.is-a.dev`. |
-
-### حالات العقد
-
-```json
-{
-  "name": "health",
-  "method": "GET",
-  "path": "/api/health",
-  "expectStatus": 200,
-  "jsonBody": null,
-  "headers": {},
-  "assertions": [
-    { "type": "json", "pointer": "/status", "equals": "ok" },
-    { "type": "header", "name": "content-type", "equals": "application/json; charset=utf-8" },
-    { "type": "bodyContains", "value": "1.0.0" }
-  ]
-}
-```
-
-تدعم التأكيدات مطابقة مؤشر JSON وفق RFC 6901، ومطابقة ترويسة تامة، وسلسلة فرعية
-داخل الجسم. وعند ضبط مستند OpenAPI تُشتق العمليات غير المغطاة بحالة صريحة
-تلقائيًا، ويُتحقق من استجابات JSON مقابل المخطط الموثّق (مجموعة فرعية عملية:
-`$ref` و`type` و`required` و`properties` و`items` و`enum` و`const` و`nullable`
-و`allOf` و`oneOf` و`anyOf` و`minimum` و`maximum` و`minItems` و`minLength`
-و`pattern`). ولا تُحلّ سوى المراجع `#/...` داخل المستند نفسه.
-
-## المخرجات
-
-أما تشغيل العقود وحده فأصغر حجمًا:
-
-```console
-$ bun run assay contract --profile fixture --verbose
-target fixture
-target fixture: pass
-PASS fixture (contract) [http] contract.health: GET /api/health -> 200 in 1ms
-PASS fixture (contract) [http] contract.health.schema: response matches OpenAPI schema
-PASS fixture (contract) [http] contract.health.assertion1: JSON pointer /status matches
-PASS fixture (contract) [http] contract.health.assertion2: body contains "1.0.0"
-PASS fixture (contract) [http] contract.openapi GET /api/items: GET /api/items -> 200 in 0ms
-PASS fixture (contract) [http] contract.openapi GET /api/items.schema: response matches OpenAPI schema
-PASS fixture (contract) [http] contract.openapi: OpenAPI document loaded; 1 operation derived
-
-7 checks: 7 passed, 0 failed, 0 skipped; 1 pages; 0.01s
-```
-
-```console
-$ bun run assay links --profile fixture --verbose
-target fixture
-target fixture: pass
-PASS fixture (crawl) [http] links: crawled 3 pages; no broken internal links
-
-1 checks: 1 passed, 0 failed, 0 skipped; 1 pages; 0.01s
-```
-
-### حالات فشل مقصودة
-
-يقدّم الملف الشخصي `broken` الصفحة `fixtures/site/broken.html`، التي تحتوي على
-عيب واحد من كل نوع. يخرج الأمر بالرمز `1`:
-
-```console
+```text
 $ bun run assay run --profile broken
+$ bun run src/cli.ts run --profile broken
 target fixture-broken
   /broken.html [desktop]
 target fixture-broken: fail
@@ -282,135 +101,223 @@ FAIL fixture-broken /broken.html [desktop] overflow: horizontal overflow of 332p
 FAIL fixture-broken /broken.html [desktop] a11y: 2 accessibility violations across 2 nodes
 FAIL fixture-broken /broken.html [desktop] links: 1 broken internal link, 1 missing fragment target
 
-8 checks: 3 passed, 5 failed, 0 skipped; 1 pages; 0.99s
+8 checks: 3 passed, 5 failed, 0 skipped; 1 page; 1.06s
+reports: .assay/broken/results.json, .assay/broken/junit.xml, .assay/broken/report.md
+error: script "assay" exited with code 1
 ```
 
-### تشغيل حقيقي اختياري
+ويعيد الأمر `assay report --input <results.json> --out <dir>` توليد التقارير
+من نتيجة محفوظة دون تشغيل متصفح.
 
-`bun run assay:live` (أو ما يعادله `bun run assay run --profile live`) مقابل
-`https://sifr.is-a.dev`. الهدف موسوم بـ `optional: true`،
-وهذا التشغيل ليس جزءًا من CI الإلزامي:
+## الأوامر
 
 ```text
-target live-site
-  / [desktop]
-target live-site: fail
-FAIL live-site / [desktop] a11y: 2 accessibility violations across 10 nodes
-FAIL live-site / [desktop] vitals.lcp: LCP 11608ms exceeds budget 8000ms
-
-8 checks: 6 passed, 2 failed, 0 skipped; 1 pages; 19.72s
+assay run       [--config <path>] [--profile <name>] [--out <dir>] [--verbose]
+assay a11y      [--config <path>] [--profile <name>] [--out <dir>] [--verbose]
+assay links     [--config <path>] [--profile <name>] [--out <dir>] [--verbose]
+assay contract  [--config <path>] [--profile <name>] [--out <dir>] [--verbose]
+assay report    --input <results.json> [--out <dir>]
+assay --help | --version
 ```
 
-فشلان في إمكانية الوصول هما `aria-prohibited-attr` (ست عقد، معظمها عناصر
-`span` تحمل `aria-label` تحت معرّفات عناوين) و`color-contrast`. كشف التشغيل
-الحقيقي مشكلة فعلية، وهذا هو الغرض من الملف الشخصي الاختياري.
+| الأمر | ما ينفّذه |
+| --- | --- |
+| `run` | كل فحوص الصفحة المفعّلة، وأي عقد مضبوط للهدف. |
+| `a11y` | فحص axe-core فقط. |
+| `links` | زحف عبر HTTP على مراسي الأصل نفسه، والإبلاغ عن الاستجابات غير الناجحة. |
+| `contract` | حالات HTTP وOpenAPI المضبوطة فقط. |
+| `report` | توليد JUnit وJSON وMarkdown من نتيجة محفوظة. |
+
+تُنفَّذ الأهداف بالتتابع، وكذلك الصفحات. ويفحص زاحف الروابط حتى أربعة عناوين
+في وقت واحد افتراضيًا.
+
+## كتالوج الفحوص
+
+لكل فحص معرّف ثابت، ولا يفشل إلا في الحالات المذكورة. وتُسجَّل نتيجة كل فحص
+(نجاح أو فشل أو تخطٍّ) في صيغ التقارير الثلاث.
+
+### `title`
+
+يتأكد من أن `document.title` غير فارغ بعد إزالة المسافات الطرفية. وعند ضبط
+`expectedTitle` يجب أن يطابق العنوان تمامًا. لا يفحص الفحص وسوم meta ولا طول
+العنوان ولا تفرّده بين الصفحات.
+
+### `landmarks`
+
+يتأكد من أن كل اسم في `requiredLandmarks` يطابق عنصرًا واحدًا على الأقل.
+القائمة الافتراضية `["main"]`. وتُحوَّل الأسماء المعروفة إلى عناصر وأدوار:
+
+| الاسم | المحدد |
+| --- | --- |
+| `main` | `main, [role="main"]` |
+| `nav` | `nav, [role="navigation"]` |
+| `header` | `header, [role="banner"]` |
+| `footer` | `footer, [role="contentinfo"]` |
+| `aside` | `aside, [role="complementary"]` |
+| `form` | `form, [role="form"]` |
+| `search` | `[role="search"]` |
+
+وأي قيمة أخرى تُعامل كمحدد CSS خام. يفشل الفحص عندما يكون عدد مطابقات معلم
+مطلوب صفرًا. ولا يتحقق من ترتيب المعالم ولا أسمائها المتاحة ولا تداخلها ولا
+تفرّد `main`.
+
+### `console`
+
+يتأكد من عدم تسجيل أي رسالة طرفية من النوع `error` ومن عدم طرح استثناء غير
+ملتقط بين إنشاء السياق ونهاية مهلة الاستقرار. تُسجَّل التحذيرات في التفاصيل
+ولا تُفشل الفحص. ولا تُعد طلبات الشبكة الفاشلة أو الموارد ذات 404 أخطاء
+بحد ذاتها؛ تفشل فقط إذا أبلغت عنها الصفحة عبر الطرفية.
+
+### `overflow`
+
+يتأكد من غياب الفيض الأفقي عند إطار العرض الحالي. يقارن الفحص الأكبر من
+`documentElement.scrollWidth` و`body.scrollWidth` مع الأكبر من
+`documentElement.clientWidth` و`window.innerWidth`. ويفشل عندما يتجاوز الفرق
+بكسلًا واحدًا، ويذكر عرض المحتوى وعرض إطار العرض ومقدار الزيادة. لا يسمّي
+العنصر المتسبب، ولا يفحص الفيض الرأسي أو الحاويات القابلة للتمرير.
+
+### `a11y`
+
+يحقن axe-core 4.14.1 في الصفحة ويشغّله بالوسوم `wcag2a` و`wcag2aa`
+و`wcag21a` و`wcag21aa`. وأي مخالفة تُفشل الفحص. وتسجّل التفاصيل معرّف القاعدة
+وأثرها ونص المساعدة ورابطها وعدد العقد وأول عشرة محددات لكل مخالفة، مع عدد
+النتائج غير المكتملة والقواعد الناجحة. ولا تُفشل النتائج غير المكتملة الفحص.
+والنجاح يعني أن القواعد الآلية المضبوطة لم تجد مخالفة، لا أن الصفحة متاحة.
+
+### `links`
+
+يستخرج كل `a[href]` من DOM بعد التصيير. وتُهمل قيم `href` الفارغة والروابط
+التي تقتصر على `#`، إضافة إلى `mailto:` و`tel:` و`javascript:` و`data:` و`sms:`
+و`blob:`. وتُوحَّد روابط أصل الهدف وتُطلب بـ `HEAD`، ثم يُعاد الطلب بـ `GET`
+عند استجابة `403` أو `405` أو `501`. وتنجح الحالة النهائية من 200 إلى 399.
+وتُفحص أهداف المقاطع في الصفحة نفسها عبر `getElementById` وتفشل عند غياب
+المعرّف. وتُحصى الروابط الخارجية وتُدرَج في التفاصيل دون جلبها. أما الروابط
+التي تُنشأ بعد تفاعل المستخدم فلا يراها الفحص لأنه لا ينقر ولا يتنقل.
+
+### الأمر `links`
+
+ينفّذ الأمر المستقل `links` زحفًا عرضيًا عبر HTTP من عنوان الهدف الأساسي.
+ويحلّل المراسي من استجابات HTML بتعبير نمطي، ويتبع روابط الأصل نفسه حتى
+`maxPages` (25 افتراضيًا) و`maxDepth` (2 افتراضيًا)، ويبلّغ عن كل عنوان حالة
+غيابه أو حالته 400 فأعلى. ولا ينفّذ JavaScript، فالمسارات التي تُصيَّر في
+المتصفح لا يراها. وتُحصى الروابط الخارجية دون جلبها.
+
+### `vitals.lcp` و`vitals.cls`
+
+يسجّل سكربت ابتدائي مراقبين مخزّنين لأكبر رسم للمحتوى (LCP) ولتحولات التخطيط.
+وبعد التحميل، وانتظار `networkidle` بسقف زمني، ثم إطارَي رسم و200 مللي ثانية،
+يقرأ المشغّل القيمتين مرة واحدة.
+
+- يفشل `vitals.lcp` عندما يتجاوز LCP قيمة `budgets.lcpMs` (2500 مللي ثانية
+  افتراضيًا). وإذا لم يُرصد أي إدخال LCP يُتخطى الفحص ولا يُعد ناجحًا.
+- يفشل `vitals.cls` عندما يتجاوز مجموع تحولات التخطيط دون إدخال حديث قيمة
+  `budgets.cls` (0.1 افتراضيًا).
+
+القياسان مخبريان، من تحميل واحد في Chromium دون خنق الشبكة أو المعالج. وصلاحيتهما
+كحدود انحدار لا كبيانات أداء ميدانية.
+
+### `screenshot`
+
+يلتقط صورة PNG كاملة الصفحة إلى
+`screenshots/<target>/<viewport>/<path>.png` داخل مجلد التقارير، ويسجّل
+المسار النسبي في `results.json`. ولا يفشل الفحص إلا إذا تعذّر الالتقاط أو
+الكتابة. لا يقارن Assay الصورة بأي أساس ولا يقرأ البكسلات، فلا يوجد نمط
+انحدار بصري.
+
+### `contract.<case>`
+
+ينفّذ طلب HTTP واحدًا لكل حالة. ويجب أن يطابق رمز الحالة `expectStatus`
+(القيمة الافتراضية 200). وكل تأكيد يصبح فحصًا مستقلًا:
+
+- `json` يحل مؤشر RFC 6901 ويشترط تساوي القيم بعمق.
+- `header` يشترط مطابقة ترويسة بقيمة محددة تمامًا.
+- `bodyContains` يشترط وجود سلسلة فرعية في نص الاستجابة.
+
+وعند ضبط `contract.openapi` تُشتق العمليات غير المغطاة بحالة صريحة مع أول
+رمز 2xx معلن، ويُتحقق من استجابات JSON وفق المجموعة الفرعية المنفَّذة من
+JSON Schema. ويفشل العقد إذا تعذّر قراءة ملف OpenAPI. لا تتشارك الحالات حالة
+ولا كوكيز، ولا يوجد تسلسل للطلبات.
+
+### `navigation`
+
+يظهر هذا المعرّف فقط عندما يفشل `page.goto` بعد المحاولات. ويسجّل خطأ التنقل
+ويفشل الصفحة. وهو غير قابل للضبط.
 
 ## التقارير
 
-يكتب كل أمر فحص ثلاثة ملفات في مجلد التقارير:
+يكتب كل أمر فحص ثلاثة ملفات:
 
-- `results.json`: كائن `RunResult` الكامل، بما في ذلك تفاصيل كل فحص والروابط
-  والمؤشرات الحيوية ومسارات لقطات الشاشة. مفيد للوحات المعلومات المخصصة.
-- `junit.xml`: حالة اختبار واحدة لكل فحص، مع أجنحة على مستوى الهدف وتفاصيل
-  الفشل بعد تهريبها لمحارف XML. مناسب لمبلّغات اختبارات CI.
-- `report.md`: ملخص بشري يتضمن جدول الأهداف والفشل والتخطي والمؤشرات الحيوية
-  ومراجع لقطات الشاشة.
+- `results.json`: كائن `RunResult` الكامل، بما فيه تفاصيل كل فحص والروابط
+  والمؤشرات ومسارات اللقطات.
+- `junit.xml`: حالة اختبار لكل فحص، مجمّعة حسب الهدف، بتفاصيل فشل مهروبة.
+- `report.md`: ملخص بشري فيه جدول الأهداف والفشل والتخطي والمؤشرات ومراجع
+  اللقطات.
 
-مقتطف Markdown من تشغيل fixture:
+ويتحقق `assay report --input <results.json>` من بنية الملف المحفوظ ويعيد توليد
+الملفات الثلاثة دون متصفح. وتُطبع مسارات التقارير نسبية إلى مجلد العمل عندما
+تقع داخله، ومطلقة فيما عدا ذلك.
 
-```md
-# Assay report: fixture
+## رموز الخروج
 
-**61 checks: 61 passed, 0 failed, 0 skipped across 7 page checks and 1 targets.**
+| الرمز | المعنى |
+| ---: | --- |
+| `0` | اكتمل الأمر ولم يفشل أي فحص أو هدف. التخطي لا يُفشل التشغيل. |
+| `1` | فشل فحص واحد على الأقل، أو فشل هدف دون أن ينتج فحوصًا. |
+| `2` | خطأ في الاستخدام أو الإعدادات أو المدخلات أو المتصفح أو وقت التشغيل. |
 
-| Target | Status | Pages | Failed checks | Skipped checks | Duration |
-| --- | --- | ---: | ---: | ---: | ---: |
-| fixture | pass | 7 | 0 | 0 | 5.86s |
-```
+العقد الكامل، بما في ذلك أثر تخطي الهدف والاختبارات التي تفرض كل رمز، في
+[عقد رموز الخروج](https://github.com/Sifr-Dev/Assay/blob/main/docs/exit-codes.md).
 
-مقتطف JUnit:
+## ما لا يفعله
 
-```xml
-<testsuites name="assay" tests="61" failures="0" errors="0" skipped="0" time="5.913" timestamp="2025-01-06T23:56:27.620Z">
-  <testsuite name="fixture" tests="61" failures="0" errors="0" skipped="0" time="5.860">
-    <testcase name="(contract) [http] contract.health" classname="fixture" time="0.007"/>
-    <testcase name="/ [desktop] title" classname="fixture" time="1.008"/>
-    <testcase name="/ [desktop] a11y" classname="fixture" time="1.008"/>
-```
+- لا يوجد انحدار بصري ولا مقارنة بكسلات. تُلتقط اللقطات لينظر إليها الإنسان
+  ولا تُقارن أبدًا.
+- لا توجد نتيجة Lighthouse ولا تحليل أداء ولا بيانات ميدانية ولا خنق للشبكة
+  أو المعالج. إشارتا الأداء الوحيدتان هما LCP وCLS مخبريان لكل تحميل صفحة.
+- لا يعمل Firefox أو WebKit. يُشغَّل Chromium فقط.
+- لا فحص للروابط الخارجية ولا اكتشاف للروابط التي يصنعها JavaScript ولا رحلات
+  متعددة الخطوات. تُحمَّل كل صفحة مرة واحدة لكل إطار عرض.
+- لا تدفقات API مصادقة ولا تجهيزات مشتركة بين حالات العقد ولا تسلسل للطلبات.
+- لا لوحة معلومات مستضافة ولا تاريخ تشغيلات ولا رسوم اتجاهات ولا إشعارات.
+  التقارير ملفات.
+- لا YAML ولا استبدال لمتغيرات البيئة ولا توسيع للأسرار في الإعدادات. JSON فقط.
+- لا تنفيذ متوازٍ للأهداف أو الصفحات. فقط فحوص روابط HTTP وطلبات العقود
+  تستخدم تجمّع تزامن محدودًا.
 
-يعيد `assay report --input <results.json>` توليد JUnit وMarkdown من نتيجة JSON
-محفوظة دون تشغيل متصفح.
+## التوثيق
 
-تُكتب لقطات الشاشة كملفات PNG كاملة الصفحة تحت
-`screenshots/<target>/<viewport>/<path>.png`. يسجّل Assay مسارات الملفات لكنه
-لا يقارن البكسلات أو يفحصها؛ ولا توجد قاعدة أساسية للمقارنة البصرية.
-
-## الاختبارات وCI
-
-```sh
-bun run typecheck   # tsc --noEmit
-bun test            # 58 tests across 8 files
-```
-
-تغطي الحزمة القيم الافتراضية للإعدادات والتحقق منها وأسبقية الحل، والتراجع في
-إعادة المحاولة والأخطاء غير القابلة لإعادة المحاولة، وتوليد التقارير وأعدادها
-ورحلة الذهاب والإياب، والخادم الثابت (التوجيه وأنواع MIME ومنع اختراق المسار
-ونقاط النهاية الوهمية)، وتطبيع الروابط والزحف، والتحقق من مخطط العقود، وتحليل
-سطر الأوامر، وتشغيل Playwright من طرف إلى طرف على fixture يؤكد نجاحًا نظيفًا
-وكل نمط فشل.
-
-يثبّت CI (`.github/workflows/ci.yml`) الإصدار Bun 1.4.4 وChromium، ويشغّل فحص
-الأنواع وحزمة الاختبارات، ثم ينفّذ الملف الشخصي `fixture` وأمرَي `contract`
-و`links` ويرفع `.assay` كأثر. لا يلزم وصول إلى الشبكة.
-
-الملف `.github/workflows/live.yml` يدوي (`workflow_dispatch`) واختياري: يشغّل
-الملف الشخصي الحقيقي ويرفع تقريره ولا يتحكم في `main`. يمكن لموقع حقيقي أن
-يفشل في ميزانية إمكانية الوصول أو LCP دون أن يكسر CI مجموعة الأدوات.
+- [الإعدادات](https://github.com/Sifr-Dev/Assay/blob/main/docs/configuration.md): كل حقل وقيمته الافتراضية وقاعدة أسبقيته.
+- [البنية](https://github.com/Sifr-Dev/Assay/blob/main/docs/architecture.md): دورة حياة العملية والمشغّل والفحوص ونموذج التقارير.
+- [التحقق](https://github.com/Sifr-Dev/Assay/blob/main/docs/verification.md): حزمة الاختبارات ومصفوفة العينات وأوامر CI.
+- [الحدود](https://github.com/Sifr-Dev/Assay/blob/main/docs/limits.md): مصفوفة المتصفحات والتفاوت ومدى تغطية axe-core وحدود أخرى.
+- [رموز الخروج](https://github.com/Sifr-Dev/Assay/blob/main/docs/exit-codes.md): عقد رموز الخروج كاملًا.
 
 ## بنية المستودع
 
 ```text
-assets/             شعار يستخدمه ملفا README
-src/
-  cli.ts            تحليل الوسائط، وإخراج التقدّم، ورموز الخروج
-  config.ts         مخطط Zod، وحلّ الملفات الشخصية، وأسبقية القيم
-  runner.ts         قيادة Playwright، وإعادة المحاولة، ولقطات الشاشة، والتقارير
-  report.ts         توليد JUnit XML وMarkdown وJSON
-  retry.ts          تراجع أُسّي محدود السقف
-  server.ts         خادم Bun لملفات ثابتة مع مسارات وهمية مضمَّنة
-  types.ts          نموذج النتائج وملخصاتها
-  checks/
-    page.ts         العنوان، والمعالم، والطرفية، والفيض، والمؤشرات الحيوية
-    a11y.ts         حقن axe-core ووسوم WCAG
-    links.ts        استخراج الروابط وفحصها وزاحف BFS
-    contract.ts     حالات HTTP، ومؤشرات JSON، ومجموعة OpenAPI فرعية
+assets/             شعار ولافتة Sifr v6 يستخدمهما ملفا README
+docs/               الإعدادات والبنية والتحقق والحدود ورموز الخروج
 fixtures/site/      موقع ثابت حتمي، فيه صفحة معطوبة
 fixtures/openapi.json
-tests/              اختبارات الوحدة واختبارات شاملة
-assay.config.json   إعداد عامل بملفات شخصية fixture وbroken وlive
+src/
+  cli.ts            تحليل الوسائط والمخرجات ورموز الخروج
+  config.ts         مخطط Zod وحل الملفات الشخصية
+  runner.ts         قيادة Playwright وإعادة المحاولة واللقطات
+  report.ts         توليد JUnit وMarkdown وJSON
+  retry.ts          تراجع أسي محدود السقف
+  server.ts         خادم Bun لملفات ثابتة مع مسارات وهمية
+  types.ts          نموذج النتائج والملخصات
+  checks/
+    page.ts         العنوان والمعالم والطرفية والفيض والمؤشرات
+    a11y.ts         حقن axe-core ووسوم WCAG
+    links.ts        استخراج الروابط وفحصها والزاحف
+    contract.ts     حالات HTTP ومؤشرات JSON ومجموعة OpenAPI الفرعية
+tests/              اختبارات الوحدة والاختبارات الشاملة
+assay.config.json   إعداد عامل بملفات fixture وbroken وlive
 ```
-
-## القيود
-
-- قياس LCP وCLS **مخبري** من تحميل واحد في Chromium دون خنق الشبكة أو
-  المعالج. هما مفيدان كميزانيات لا كبيانات ميدانية، وقد يتفاوت LCP الحقيقي
-  تفاوتًا كبيرًا بين تشغيل وآخر.
-- تؤتمت axe-core مجموعة فرعية فقط من WCAG. النجاح لا يعني أن الصفحة متاحة، بل
-  يعني أن قواعد axe المضبوطة لم تجد مخالفات.
-- يُشغَّل Chromium فقط. لا توجد مصفوفة WebKit أو Firefox.
-- تُفحص الروابط الداخلية عبر HTTP. يحلّل الزاحف المراسي بتعبير نمطي ولا ينفّذ
-  الروابط المكتشفة عبر JavaScript. تُعدّ الروابط الخارجية وتُدرَج لكن لا تُجلب.
-- تُلتقط لقطات الشاشة ولا تُقارن أبدًا. لا يوجد نمط انحدار بصري.
-- ينفّذ مدقق OpenAPI مجموعة فرعية عملية من JSON Schema لا المواصفة الكاملة،
-  ويتعامل مع أجسام استجابات JSON فقط.
-- حالات العقد طلبات مفردة بلا حالة. لا توجد تدفقات مصادقة أو تجهيزات أو تسلسل
-  للطلبات.
-- تعمل الأهداف بالتتابع، والصفحات داخل الهدف نفسه تعمل بالتتابع أيضًا.
-- الإعدادات بصيغة JSON فقط. لا يوجد استبدال لمتغيرات البيئة ولا YAML.
-- تنطبق إعادة المحاولة على أعطال التنقل/الجلب العابرة. أما الفشل الحتمي فلا يُعاد الفحص.
 
 ## الترخيص
 
-MIT © 2026 Mohamed Salahy. راجع [LICENSE](LICENSE).
+MIT (c) 2026 Mohamed Salahy. راجع [LICENSE](LICENSE).
 
 </div>
