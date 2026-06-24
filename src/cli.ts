@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 import { readFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { dirname, relative, resolve } from "node:path";
 import pkg from "../package.json";
 import {
   ConfigError,
@@ -30,9 +30,9 @@ export const HELP = `assay ${pkg.version} - browser, accessibility, link and con
 
 Usage:
   assay run       [--config <path>] [--profile <name>] [--out <dir>] [--verbose]
-  assay a11y      [--config <path>] [--profile <name>] [--out <dir>]
-  assay links     [--config <path>] [--profile <name>] [--out <dir>]
-  assay contract  [--config <path>] [--profile <name>] [--out <dir>]
+  assay a11y      [--config <path>] [--profile <name>] [--out <dir>] [--verbose]
+  assay links     [--config <path>] [--profile <name>] [--out <dir>] [--verbose]
+  assay contract  [--config <path>] [--profile <name>] [--out <dir>] [--verbose]
   assay report    --input <results.json> [--out <dir>]
   assay --help | --version
 
@@ -112,6 +112,22 @@ function formatProgress(event: ProgressEvent): string | null {
   return null;
 }
 
+/** Report paths are shown relative to the working directory when they live inside it. */
+export function displayPath(path: string): string {
+  const rel = relative(process.cwd(), path);
+  if (rel && !rel.startsWith("..")) return rel;
+  return path;
+}
+
+function countLabel(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+/** A run fails when a check fails or a target itself fails (for example, its server cannot start). */
+export function hasFailure(result: RunResult): boolean {
+  return result.summary.failed > 0 || result.targets.some((target) => target.status === "fail");
+}
+
 function printResult(result: RunResult, verbose: boolean): void {
   const summary = result.summary;
   for (const target of result.targets) {
@@ -129,7 +145,7 @@ function printResult(result: RunResult, verbose: boolean): void {
   }
   console.log("");
   console.log(
-    `${summary.checks} checks: ${summary.passed} passed, ${summary.failed} failed, ${summary.skipped} skipped; ${summary.pages} pages; ${(result.durationMs / 1000).toFixed(2)}s`,
+    `${countLabel(summary.checks, "check")}: ${summary.passed} passed, ${summary.failed} failed, ${summary.skipped} skipped; ${countLabel(summary.pages, "page")}; ${(result.durationMs / 1000).toFixed(2)}s`,
   );
 }
 
@@ -156,10 +172,11 @@ async function runChecks(options: CliOptions): Promise<number> {
   const reportDir = options.out ? resolve(options.out) : profile.reportDir;
   const paths = await writeReports(result, reportDir);
   printResult(result, options.verbose);
-  console.log(`reports: ${paths.json}, ${paths.junit}, ${paths.markdown}`);
+  console.log(
+    `reports: ${displayPath(paths.json)}, ${displayPath(paths.junit)}, ${displayPath(paths.markdown)}`,
+  );
 
-  const failed = result.summary.failed > 0 || result.targets.some((target) => target.status === "fail");
-  return failed ? 1 : 0;
+  return hasFailure(result) ? 1 : 0;
 }
 
 async function runReport(options: CliOptions): Promise<number> {
@@ -173,9 +190,9 @@ async function runReport(options: CliOptions): Promise<number> {
   const result = await readResultText(text);
   const outDir = options.out ? resolve(options.out) : dirname(input);
   const paths = await writeReports(result, outDir);
-  console.log(`read ${input} (profile ${result.profile}, ${result.summary.checks} checks)`);
-  console.log(`wrote ${paths.json}, ${paths.junit}, ${paths.markdown}`);
-  return result.summary.failed > 0 ? 1 : 0;
+  console.log(`read ${displayPath(input)} (profile ${result.profile}, ${countLabel(result.summary.checks, "check")})`);
+  console.log(`wrote ${displayPath(paths.json)}, ${displayPath(paths.junit)}, ${displayPath(paths.markdown)}`);
+  return hasFailure(result) ? 1 : 0;
 }
 
 export async function main(argv: string[]): Promise<number> {

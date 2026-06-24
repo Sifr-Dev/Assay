@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import type { ResolvedProfile, ResolvedTarget } from "./config.ts";
@@ -523,8 +523,4 @@ export async function executeProfile(options: ExecuteOptions): Promise<RunResult
   };
   result.summary = summarize(targets);
   return result;
-}
-
-export async function writeResult(result: RunResult, filePath: string): Promise<void> {
-  await writeFile(filePath, `${JSON.stringify(result, null, 2)}\n`, "utf8");
 }
