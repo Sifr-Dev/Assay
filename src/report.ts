@@ -1,9 +1,11 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { RunResult, Status } from "./types.ts";
+import { isDeepStrictEqual } from "node:util";
+import { summarize, type RunResult, type Status } from "./types.ts";
 
 export function escapeXml(value: string): string {
   return value
+    // oxlint-disable-next-line eslint/no-control-regex -- XML 1.0 forbids most control characters.
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -100,12 +102,15 @@ function statusCell(status: Status): string {
 
 export function toMarkdown(result: RunResult): string {
   const summary = result.summary;
+  const checkWord = summary.checks === 1 ? "check" : "checks";
+  const pageWord = summary.pages === 1 ? "page" : "pages";
+  const targetWord = summary.targets === 1 ? "target" : "targets";
   const lines: string[] = [
     `# Assay report: ${result.profile}`,
     "",
     `Command \`assay ${result.command}\`, assay ${result.version}. Started ${result.startedAt}, duration ${(result.durationMs / 1000).toFixed(2)}s.`,
     "",
-    `**${summary.checks} checks: ${summary.passed} passed, ${summary.failed} failed, ${summary.skipped} skipped across ${summary.pages} page checks and ${summary.targets} targets.**`,
+    `**${summary.checks} ${checkWord}: ${summary.passed} passed, ${summary.failed} failed, ${summary.skipped} skipped across ${summary.pages} ${pageWord} and ${summary.targets} ${targetWord}.**`,
     "",
     "| Target | Status | Pages | Failed checks | Skipped checks | Duration |",
     "| --- | --- | ---: | ---: | ---: | ---: |",
@@ -223,15 +228,74 @@ export async function writeReports(result: RunResult, directory: string): Promis
   return paths;
 }
 
+const STATUSES = new Set(["pass", "fail", "skip"]);
+
+function isCount(value: unknown): boolean {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0;
+}
+
+function isSummary(value: unknown): boolean {
+  if (!value || typeof value !== "object") return false;
+  const summary = value as Record<string, unknown>;
+  return ["targets", "pages", "checks", "passed", "failed", "skipped"].every((key) =>
+    isCount(summary[key]),
+  );
+}
+
+function isCheckResult(value: unknown): boolean {
+  if (!value || typeof value !== "object") return false;
+  const check = value as Record<string, unknown>;
+  return (
+    typeof check.id === "string" &&
+    typeof check.message === "string" &&
+    typeof check.status === "string" &&
+    STATUSES.has(check.status)
+  );
+}
+
+function isPageResult(value: unknown): boolean {
+  if (!value || typeof value !== "object") return false;
+  const page = value as Record<string, unknown>;
+  return (
+    typeof page.path === "string" &&
+    typeof page.url === "string" &&
+    typeof page.viewport === "string" &&
+    typeof page.status === "string" &&
+    STATUSES.has(page.status) &&
+    isCount(page.durationMs) &&
+    Array.isArray(page.checks) &&
+    page.checks.every(isCheckResult)
+  );
+}
+
+function isTargetResult(value: unknown): boolean {
+  if (!value || typeof value !== "object") return false;
+  const target = value as Record<string, unknown>;
+  return (
+    typeof target.name === "string" &&
+    typeof target.baseUrl === "string" &&
+    typeof target.status === "string" &&
+    STATUSES.has(target.status) &&
+    isCount(target.durationMs) &&
+    Array.isArray(target.pages) &&
+    target.pages.every(isPageResult)
+  );
+}
+
 export function isRunResult(value: unknown): value is RunResult {
   if (!value || typeof value !== "object") return false;
   const candidate = value as Partial<RunResult>;
   return (
     candidate.tool === "assay" &&
+    typeof candidate.version === "string" &&
     typeof candidate.profile === "string" &&
+    typeof candidate.command === "string" &&
+    typeof candidate.startedAt === "string" &&
+    typeof candidate.finishedAt === "string" &&
+    isCount(candidate.durationMs) &&
+    isSummary(candidate.summary) &&
     Array.isArray(candidate.targets) &&
-    typeof candidate.summary === "object" &&
-    candidate.summary !== null
+    candidate.targets.every(isTargetResult)
   );
 }
 
@@ -243,5 +307,8 @@ export async function readResultText(text: string): Promise<RunResult> {
     throw new Error(`result file is not valid JSON: ${(error as Error).message}`);
   }
   if (!isRunResult(value)) throw new Error("result file is not an assay result");
+  if (!isDeepStrictEqual(value.summary, summarize(value.targets))) {
+    throw new Error("result summary does not match its targets");
+  }
   return value;
 }
