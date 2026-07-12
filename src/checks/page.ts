@@ -67,27 +67,20 @@ export interface LandmarkReport {
 }
 
 export async function checkLandmarks(page: Page, required: string[]): Promise<CheckResult> {
-  const reports = await page.evaluate((names: string[]) => {
-    return names.map((name) => {
-      const selectors: Record<string, string> = {
-        main: 'main, [role="main"]',
-        nav: 'nav, [role="navigation"]',
-        header: 'header, [role="banner"]',
-        footer: 'footer, [role="contentinfo"]',
-        aside: 'aside, [role="complementary"]',
-        form: 'form, [role="form"]',
-        search: '[role="search"]',
-      };
-      const selector = selectors[name] ?? name;
-      let count = 0;
+  const specs = required.map((name) => ({ name, selector: landmarkSelector(name) }));
+  const counts = await page.evaluate((entries: Array<{ name: string; selector: string }>) => {
+    return entries.map((entry) => {
       try {
-        count = document.querySelectorAll(selector).length;
+        return document.querySelectorAll(entry.selector).length;
       } catch {
-        count = -1;
+        return -1;
       }
-      return { name, selector, count };
     });
-  }, required);
+  }, specs);
+  const reports: LandmarkReport[] = specs.map((spec, index) => ({
+    ...spec,
+    count: counts[index] ?? -1,
+  }));
 
   const missing = reports.filter((report) => report.count <= 0);
   const invalid = reports.filter((report) => report.count < 0);

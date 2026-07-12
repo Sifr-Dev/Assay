@@ -23,7 +23,8 @@ export async function mapPool<T, R>(
   limit: number,
   worker: (item: T) => Promise<R>,
 ): Promise<R[]> {
-  const results = new Array<R>(items.length);
+  const results: R[] = [];
+  results.length = items.length;
   let cursor = 0;
   const size = Math.max(1, Math.min(limit, items.length));
   const runners = Array.from({ length: size }, async () => {
@@ -131,7 +132,7 @@ export async function extractPageLinks(page: Page, baseUrl: string): Promise<Pag
       }
     }
 
-    const normalized = normalizeLink(link.href, baseUrl);
+    const normalized = normalizeLink(link.rawHref, page.url());
     if (!normalized) continue;
     if (isInternal(normalized, baseUrl)) internal.add(normalized);
     else external.add(normalized);
