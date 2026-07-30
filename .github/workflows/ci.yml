@@ -38,8 +38,14 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
+      - name: Lint
+        run: bun run lint
+
       - name: Tests
         run: bun test
+
+      - name: Package check
+        run: npm pack --dry-run
 
       - name: Fixture run
         run: bun run src/cli.ts run --profile fixture --out .assay/fixture

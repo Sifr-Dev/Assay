@@ -3,4 +3,5 @@ node_modules/
 test-results/
 playwright-report/
 *.log
+*.tgz
 .DS_Store
