@@ -25,8 +25,8 @@ bun test v1.4.5 (a7733435c)
 
  70 pass
  0 fail
- 265 expect() calls
-Ran 70 tests across 10 files. [6.30s]
+ 266 expect() calls
+Ran 70 tests across 10 files. [5.50s]
 ```
 
 `typecheck` runs `tsc --noEmit` with `strict`, `noUncheckedIndexedAccess` and
