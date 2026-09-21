@@ -1,10 +1,4 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
-    <img src="assets/banner-dark.png" alt="Sifr" width="720">
-  </picture>
-</p>
+<p align="center"><img src="assets/brand/product.svg" alt="Assay" width="64" height="64"></p>
 
 # Assay
 
@@ -311,7 +305,7 @@ each code, is in
 ## Repository layout
 
 ```
-assets/             Sifr v6 banner and mark used by both READMEs
+assets/brand/       product mark and Sifr lockup used by both READMEs
 docs/               configuration, architecture, verification, limits, exit codes
 fixtures/site/      deterministic static site, including one broken page
 fixtures/openapi.json
@@ -331,6 +325,8 @@ src/
 tests/              unit and end-to-end tests
 assay.config.json   working config with fixture, broken and live profiles
 ```
+
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/assay/">Assay</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## License
 

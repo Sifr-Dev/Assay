@@ -140,7 +140,7 @@ whitelist, so the tarball contains exactly:
 - `package.json`
 - `LICENSE`
 - `README.md` and `README.ar.md`
-- `assets/` (the Sifr banner and mark used by the READMEs)
+- `assets/brand/` (the product mark and Sifr lockup used by the READMEs)
 - `src/` including the check modules
 
 Tests, fixtures, the example config, `docs/`, the CI workflows and `tsconfig`
