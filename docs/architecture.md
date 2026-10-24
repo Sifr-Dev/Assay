@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [العربية](ar/architecture.md)
+
 Assay is a command line program, not a service. A run reads one JSON
 configuration file, opens a browser only when a browser check is requested,
 writes reports, and exits. This document describes the parts in the order they

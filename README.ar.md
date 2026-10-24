@@ -286,6 +286,7 @@ JSON Schema. ويفشل العقد إذا تعذّر قراءة ملف OpenAPI. 
 - [التحقق](https://github.com/Sifr-Dev/Assay/blob/main/docs/verification.md): حزمة الاختبارات ومصفوفة العينات وأوامر CI.
 - [الحدود](https://github.com/Sifr-Dev/Assay/blob/main/docs/limits.md): مصفوفة المتصفحات والتفاوت ومدى تغطية axe-core وحدود أخرى.
 - [رموز الخروج](https://github.com/Sifr-Dev/Assay/blob/main/docs/exit-codes.md): عقد رموز الخروج كاملًا.
+- [الوثائق العربية](https://github.com/Sifr-Dev/Assay/blob/main/docs/ar/): المستندات العميقة نفسها بالعربية.
 
 ## بنية المستودع
 

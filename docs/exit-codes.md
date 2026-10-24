@@ -1,5 +1,7 @@
 # Exit codes
 
+**English** | [العربية](ar/exit-codes.md)
+
 The exit code is the only result a shell or CI job needs to read. It is part of
 Assay's public interface from 0.1 onward. Changing a code, or adding a new one,
 is a breaking change.

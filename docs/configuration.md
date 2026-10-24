@@ -1,5 +1,7 @@
 # Configuration
 
+**English** | [العربية](ar/configuration.md)
+
 Assay reads one JSON file. The default path is `assay.config.json` in the
 working directory; `--config <path>` selects another file. The schema is
 versioned with `"version": 1` and validated with Zod. Unknown keys are rejected

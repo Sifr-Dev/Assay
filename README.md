@@ -301,6 +301,7 @@ each code, is in
 - [Verification](https://github.com/Sifr-Dev/Assay/blob/main/docs/verification.md): the test suite, the fixture matrix and the CI commands.
 - [Limits](https://github.com/Sifr-Dev/Assay/blob/main/docs/limits.md): browser matrix, flakiness, axe-core coverage and other boundaries.
 - [Exit codes](https://github.com/Sifr-Dev/Assay/blob/main/docs/exit-codes.md): the complete exit-code contract.
+- [Arabic documentation](https://github.com/Sifr-Dev/Assay/blob/main/docs/ar/): the same deep documents in Arabic.
 
 ## Repository layout
 
