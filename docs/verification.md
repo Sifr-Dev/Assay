@@ -1,5 +1,7 @@
 # Verification
 
+**English** | [العربية](ar/verification.md)
+
 This page records how Assay is checked and what the suite actually asserts. The
 commands below are the same ones CI runs.
 

@@ -1,5 +1,7 @@
 # Limits
 
+**English** | [العربية](ar/limits.md)
+
 Assay is deliberately narrow. This page records the boundaries that matter when
 you put it in CI, so a passing run is not read as a stronger claim than it is.
 
