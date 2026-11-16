@@ -32,9 +32,20 @@ history; every run is a file on disk.
   package.
 - Node is not required at runtime.
 
-## Install from the repository
+## Install
 
-Assay is not on a package registry. Install it from source:
+```sh
+bunx @sifr-dev/assay --help
+```
+
+Or install it globally:
+
+```sh
+bun add -g @sifr-dev/assay
+assay --help
+```
+
+### Work from the repository
 
 ```sh
 git clone https://github.com/Sifr-Dev/Assay.git
