@@ -1,10 +1,13 @@
 {
-  "name": "@sifr/assay",
+  "name": "@sifr-dev/assay",
   "version": "0.1.0",
   "description": "Browser, accessibility, link and contract checks with machine-readable reports",
   "type": "module",
   "license": "MIT",
-  "author": "Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>",
+  "author": {
+    "name": "Mohamed Salahy",
+    "email": "salahi@argossecops.com"
+  },
   "homepage": "https://github.com/Sifr-Dev/Assay",
   "repository": {
     "type": "git",
@@ -48,13 +51,16 @@
     "bun": ">=1.2.0"
   },
   "dependencies": {
-    "axe-core": "^4.12.1",
-    "playwright": "^1.63.0-alpha-2025-10-02",
-    "zod": "^4.5.0-canary.20260429T225357"
+    "axe-core": "4.14.1",
+    "playwright": "1.65.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/bun": "1.3.4",
-    "oxlint": "^1.76.0",
+    "oxlint": "^1.95.0",
     "typescript": "5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
