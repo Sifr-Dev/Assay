@@ -1,0 +1,17 @@
+{
+  "name": "Assay",
+  "displayName": "Assay",
+  "repo": "Assay",
+  "description": "Browser, accessibility, link and API contract checks with JUnit, JSON and Markdown reports",
+  "summary": "Bun and TypeScript CLI that drives Playwright against a local static fixture server or an optional live site. Checks titles and landmarks, console errors, horizontal overflow, axe-core accessibility rules, broken internal links, LCP/CLS budgets and screenshots, plus HTTP contract cases and OpenAPI response schemas. Emits JUnit XML, JSON and Markdown with deterministic exit codes.",
+  "stack": [
+    "bun",
+    "typescript",
+    "playwright",
+    "axe-core",
+    "zod"
+  ],
+  "status": "active",
+  "primary_language": "TypeScript",
+  "license": "MIT"
+}
