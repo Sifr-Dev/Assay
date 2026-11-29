@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "defaults": {
+    "timeoutMs": 30000,
+    "retries": 1,
+    "retryDelayMs": 500,
+    "viewports": [
+      { "name": "desktop", "width": 1280, "height": 800 },
+      { "name": "mobile", "width": 390, "height": 844 }
+    ],
+    "checks": {
+      "title": true,
+      "landmarks": true,
+      "console": true,
+      "overflow": true,
+      "a11y": true,
+      "links": true,
+      "vitals": true,
+      "screenshot": true
+    },
+    "budgets": { "lcpMs": 2500, "cls": 0.1 },
+    "links": { "maxPages": 25, "maxDepth": 2, "concurrency": 4 },
+    "requiredLandmarks": ["main"],
+    "reportDir": ".assay"
+  },
+  "targets": [
+    {
+      "name": "fixture",
+      "baseUrl": "http://127.0.0.1:4173",
+      "paths": ["/", "/about.html", "/docs.html"],
+      "serve": {
+        "root": "./fixtures/site",
+        "port": 0,
+        "routes": [
+          {
+            "path": "/api/health",
+            "method": "GET",
+            "status": 200,
+            "json": { "status": "ok", "version": "1.0.0" }
+          },
+          {
+            "path": "/api/items",
+            "method": "GET",
+            "status": 200,
+            "json": [
+              { "id": 1, "name": "widget", "enabled": true },
+              { "id": 2, "name": "gadget", "enabled": false }
+            ]
+          }
+        ]
+      },
+      "contract": {
+        "openapi": "./fixtures/openapi.json",
+        "cases": [
+          {
+            "name": "health",
+            "method": "GET",
+            "path": "/api/health",
+            "expectStatus": 200,
+            "assertions": [
+              { "type": "json", "pointer": "/status", "equals": "ok" },
+              { "type": "bodyContains", "value": "1.0.0" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixture-broken",
+      "baseUrl": "http://127.0.0.1:4173",
+      "paths": ["/broken.html"],
+      "viewports": [{ "name": "desktop", "width": 1280, "height": 800 }],
+      "checks": { "screenshot": false },
+      "serve": {
+        "root": "./fixtures/site",
+        "port": 0
+      }
+    },
+    {
+      "name": "live-site",
+      "baseUrl": "https://sifr.is-a.dev",
+      "paths": ["/"],
+      "viewports": [{ "name": "desktop", "width": 1280, "height": 800 }],
+      "timeoutMs": 90000,
+      "retries": 2,
+      "optional": true,
+      "budgets": { "lcpMs": 8000, "cls": 0.3 },
+      "checks": { "links": false }
+    }
+  ],
+  "profiles": {
+    "fixture": {
+      "targets": ["fixture"],
+      "reportDir": ".assay/fixture"
+    },
+    "live": {
+      "targets": ["live-site"],
+      "reportDir": ".assay/live",
+      "retries": 2
+    },
+    "broken": {
+      "targets": ["fixture-broken"],
+      "reportDir": ".assay/broken"
+    }
+  }
+}
