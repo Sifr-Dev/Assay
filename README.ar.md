@@ -57,7 +57,7 @@ bun run assay run --profile fixture
 
 ## واجهة سطر الأوامر
 
-```
+```text
 assay run       [--config <path>] [--profile <name>] [--out <dir>] [--verbose]
 assay a11y      [--config <path>] [--profile <name>] [--out <dir>]
 assay links     [--config <path>] [--profile <name>] [--out <dir>]
@@ -222,7 +222,7 @@ bun run assay report --input .assay/fixture/results.json --out /tmp/assay-report
 `bun run assay run --profile fixture` مقابل الموقع الثابت وواجهة API الوهمية
 المضمّنين:
 
-```
+```text
 target fixture
   / [desktop]
   /about.html [desktop]
@@ -239,7 +239,7 @@ reports: .assay/fixture/results.json, .assay/fixture/junit.xml, .assay/fixture/r
 الصفحات السبع هي ست تركيبات صفحة/إطار عرض في المتصفح بالإضافة إلى صفحة عقد
 واحدة. أما تشغيل العقود وحده فأصغر:
 
-```
+```console
 $ bun run assay contract --profile fixture --verbose
 target fixture
 target fixture: pass
@@ -254,7 +254,7 @@ PASS fixture (contract) [http] contract.openapi: OpenAPI document loaded; 1 oper
 7 checks: 7 passed, 0 failed, 0 skipped; 1 pages; 0.01s
 ```
 
-```
+```console
 $ bun run assay links --profile fixture --verbose
 target fixture
 target fixture: pass
@@ -268,7 +268,7 @@ PASS fixture (crawl) [http] links: crawled 3 pages; no broken internal links
 يقدّم الملف الشخصي `broken` الصفحة `fixtures/site/broken.html`، التي تحتوي على
 عيب واحد من كل نوع. يخرج الأمر بالرمز `1`:
 
-```
+```console
 $ bun run assay run --profile broken
 target fixture-broken
   /broken.html [desktop]
@@ -288,7 +288,7 @@ FAIL fixture-broken /broken.html [desktop] links: 1 broken internal link, 1 miss
 `https://sifr.is-a.dev` بتاريخ 2026-11-29. الهدف موسوم بـ `optional: true`،
 وهذا التشغيل ليس جزءًا من CI الإلزامي:
 
-```
+```text
 target live-site
   / [desktop]
 target live-site: fail
@@ -366,7 +366,7 @@ bun test            # 58 tests across 8 files
 
 ## بنية المستودع
 
-```
+```text
 assets/             Negative mark referenced by both READMEs
 src/
   cli.ts            argument parsing, progress output, exit codes
