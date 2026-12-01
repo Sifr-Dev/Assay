@@ -4,7 +4,7 @@
   "description": "Browser, accessibility, link and contract checks with machine-readable reports",
   "type": "module",
   "license": "MIT",
-  "author": "Mohamed Salahi <264395179+mohamedsalahi@users.noreply.github.com>",
+  "author": "Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>",
   "homepage": "https://github.com/Sifr-Dev/Assay",
   "repository": {
     "type": "git",
