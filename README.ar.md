@@ -1,12 +1,6 @@
 <div dir="rtl" align="right">
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
-    <img src="assets/banner-dark.png" alt="Sifr" width="720">
-  </picture>
-</p>
+<p align="center"><img src="assets/brand/product.svg" alt="Assay" width="64" height="64"></p>
 
 # Assay
 
@@ -296,7 +290,7 @@ JSON Schema. ويفشل العقد إذا تعذّر قراءة ملف OpenAPI. 
 ## بنية المستودع
 
 ```text
-assets/             شعار ولافتة Sifr v6 يستخدمهما ملفا README
+assets/brand/       علامة المنتج ولافتة Sifr التي يستخدمها ملفا README
 docs/               الإعدادات والبنية والتحقق والحدود ورموز الخروج
 fixtures/site/      موقع ثابت حتمي، فيه صفحة معطوبة
 fixtures/openapi.json
@@ -316,6 +310,8 @@ src/
 tests/              اختبارات الوحدة والاختبارات الشاملة
 assay.config.json   إعداد عامل بملفات fixture وbroken وlive
 ```
+
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/assay/">Assay</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## الترخيص
 
