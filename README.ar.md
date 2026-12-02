@@ -240,7 +240,7 @@ bun run assay report --input .assay/fixture/results.json --out /tmp/assay-report
 
 ## المخرجات
 
-أما تشغيل العقود وحده فأصغر:
+أما تشغيل العقود وحده فأصغر حجمًا:
 
 ```console
 $ bun run assay contract --profile fixture --verbose
@@ -309,11 +309,11 @@ FAIL live-site / [desktop] vitals.lcp: LCP 11608ms exceeds budget 8000ms
 
 يكتب كل أمر فحص ثلاثة ملفات في مجلد التقارير:
 
-- `results.json` — كائن `RunResult` الكامل، بما في ذلك تفاصيل كل فحص والروابط
+- `results.json`: كائن `RunResult` الكامل، بما في ذلك تفاصيل كل فحص والروابط
   والمؤشرات الحيوية ومسارات لقطات الشاشة. مفيد للوحات المعلومات المخصصة.
-- `junit.xml` — حالة اختبار واحدة لكل فحص، مع أجنحة على مستوى الهدف وتفاصيل
+- `junit.xml`: حالة اختبار واحدة لكل فحص، مع أجنحة على مستوى الهدف وتفاصيل
   الفشل بعد تهريبها لمحارف XML. مناسب لمبلّغات اختبارات CI.
-- `report.md` — ملخص بشري يتضمن جدول الأهداف والفشل والتخطي والمؤشرات الحيوية
+- `report.md`: ملخص بشري يتضمن جدول الأهداف والفشل والتخطي والمؤشرات الحيوية
   ومراجع لقطات الشاشة.
 
 مقتطف Markdown من تشغيل fixture:
@@ -372,22 +372,22 @@ bun test            # 58 tests across 8 files
 ```text
 assets/             شعار يستخدمه ملفا README
 src/
-  cli.ts            argument parsing, progress output, exit codes
-  config.ts         Zod schema, profile resolution, precedence
-  runner.ts         Playwright orchestration, retries, screenshots, reports
-  report.ts         JUnit XML, Markdown and JSON rendering
-  retry.ts          capped exponential backoff
-  server.ts         Bun static server with inline mock routes
-  types.ts          result model and summaries
+  cli.ts            تحليل الوسائط، وإخراج التقدّم، ورموز الخروج
+  config.ts         مخطط Zod، وحلّ الملفات الشخصية، وأسبقية القيم
+  runner.ts         قيادة Playwright، وإعادة المحاولة، ولقطات الشاشة، والتقارير
+  report.ts         توليد JUnit XML وMarkdown وJSON
+  retry.ts          تراجع أُسّي محدود السقف
+  server.ts         خادم Bun لملفات ثابتة مع مسارات وهمية مضمَّنة
+  types.ts          نموذج النتائج وملخصاتها
   checks/
-    page.ts         title, landmarks, console, overflow, vitals
-    a11y.ts         axe-core injection and WCAG tags
-    links.ts        link extraction, checking, BFS crawler
-    contract.ts     HTTP cases, JSON pointers, OpenAPI subset
-fixtures/site/      deterministic static site, including a broken page
+    page.ts         العنوان، والمعالم، والطرفية، والفيض، والمؤشرات الحيوية
+    a11y.ts         حقن axe-core ووسوم WCAG
+    links.ts        استخراج الروابط وفحصها وزاحف BFS
+    contract.ts     حالات HTTP، ومؤشرات JSON، ومجموعة OpenAPI فرعية
+fixtures/site/      موقع ثابت حتمي، فيه صفحة معطوبة
 fixtures/openapi.json
-tests/              unit and end-to-end tests
-assay.config.json   working config with fixture, broken and live profiles
+tests/              اختبارات الوحدة واختبارات شاملة
+assay.config.json   إعداد عامل بملفات شخصية fixture وbroken وlive
 ```
 
 ## القيود
