@@ -36,7 +36,7 @@ async function fixtureProfile(
       },
     ],
     profiles: {
-      fixture: { targets: ["fixture"], ...(overrides.commandProfile ?? {}) },
+      fixture: { targets: ["fixture"], ...overrides.commandProfile },
     },
   };
   const config = parseConfig(raw);
@@ -125,14 +125,15 @@ describe("fixture browser runner", () => {
       expect(failures).toContain("links");
 
       const a11y = checksOf(result).find(({ check }) => check.id === "a11y")!.check;
-      expect(Array.isArray(a11y.details?.violations)).toBe(true);
-      expect((a11y.details?.violations as unknown[]).length).toBeGreaterThan(0);
+      const violations = (a11y.details?.violations as unknown[] | undefined) ?? [];
+      expect(violations.length).toBeGreaterThan(0);
 
       const overflow = checksOf(result).find(({ check }) => check.id === "overflow")!.check;
       expect(overflow.message).toContain("horizontal overflow");
 
       const links = checksOf(result).find(({ check }) => check.id === "links")!.check;
       expect(links.message).toContain("broken internal link");
+      expect(links.details?.internal).toBe(1);
       expect(result.summary.failed).toBeGreaterThanOrEqual(5);
     },
     120_000,
