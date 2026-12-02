@@ -92,7 +92,7 @@ describe("report formatting", () => {
     });
     const markdown = toMarkdown(result);
     expect(markdown).toContain("# Assay report: fixture");
-    expect(markdown).toContain("**1 checks: 0 passed, 1 failed, 0 skipped");
+    expect(markdown).toContain("**1 check: 0 passed, 1 failed, 0 skipped across 1 page and 1 target.**");
     expect(markdown).toContain("**fixture · / [desktop] · a11y**: 2 accessibility violations");
     expect(markdown).toContain("| fixture | / | desktop | 1200ms | 0.04 |");
     expect(markdown).toContain("screenshots/fixture/desktop/index.png");
@@ -122,8 +122,25 @@ describe("report formatting", () => {
 
   test("rejects files that are not assay results", async () => {
     expect(isRunResult({ tool: "other" })).toBe(false);
+    expect(isRunResult({ ...runResult(), summary: { checks: 1 } })).toBe(false);
+    expect(
+      isRunResult({
+        ...runResult(),
+        targets: [{ name: "fixture", status: "pass", pages: "nope" }],
+      }),
+    ).toBe(false);
+    expect(
+      isRunResult({
+        ...runResult(),
+        targets: [{ name: "fixture", status: "pass", pages: [{ path: "/" }] }],
+      }),
+    ).toBe(false);
     await expect(readResultText("not json")).rejects.toThrow(/not valid JSON/);
     await expect(readResultText('{"tool":"other"}')).rejects.toThrow(/not an assay result/);
+    const valid = runResult();
+    await expect(
+      readResultText(JSON.stringify({ ...valid, summary: { ...valid.summary, failed: 4 } })),
+    ).rejects.toThrow(/summary does not match/);
   });
 
   test("round-trips a serialized result", async () => {
