@@ -200,7 +200,7 @@ Links to the target origin are deduplicated and requested with `HEAD`; a `403`,
 399 passes. Same-page fragment targets are checked with `getElementById` and
 fail when the id is absent. External links are counted and listed in details but
 are not fetched. Links created only after a user interaction are not seen
-because the check does not click or navigate.
+because the check does not click or run interactions.
 
 ### `links` command
 
@@ -261,7 +261,7 @@ Every check command writes three files:
 - `results.json`: the full `RunResult`, including per-check details, links,
   vitals and screenshot paths.
 - `junit.xml`: one test case per check, grouped by target, with escaped failure
-  details.
+  details. A target that produced no pages gets one target-level test case.
 - `report.md`: a human summary with the target table, failures, skips, vitals
   and screenshot references.
 
@@ -297,8 +297,8 @@ each code, is in
   files.
 - No YAML, environment interpolation or secret expansion in the config. JSON
   only.
-- No parallel execution of targets or pages. Only HTTP link checks and contract
-  requests use a bounded concurrency pool.
+- No parallel execution of targets or pages. Only the HTTP link checks use a
+  bounded concurrency pool.
 
 ## Documentation
 
