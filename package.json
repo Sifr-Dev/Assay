@@ -27,9 +27,9 @@
   },
   "files": [
     "src",
-    "fixtures",
-    "assay.config.json",
+    "assets",
     "README.md",
+    "README.ar.md",
     "LICENSE"
   ],
   "scripts": {
@@ -40,7 +40,9 @@
     "assay:live": "bun run src/cli.ts run --profile live",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "ci": "bun run typecheck && bun test"
+    "lint": "oxlint -D correctness src tests",
+    "verify": "bun run typecheck && bun run lint && bun test",
+    "ci": "bun run typecheck && bun run lint && bun test"
   },
   "engines": {
     "bun": ">=1.2.0"
@@ -52,6 +54,7 @@
   },
   "devDependencies": {
     "@types/bun": "1.3.4",
+    "oxlint": "^1.96.0",
     "typescript": "5.9.3"
   }
 }
