@@ -286,31 +286,11 @@ The full contract, including what a skipped target does and which tests enforce
 each code, is in
 [the exit-code contract](https://github.com/Sifr-Dev/Assay/blob/main/docs/exit-codes.md).
 
-## What it does not do
-
-- No visual regression and no pixel comparison. Screenshots are captured for a
-  human to inspect and are never diffed.
-- No Lighthouse score, no performance profiling, no field data, no throttling.
-  The only performance signals are one lab LCP value and one lab CLS value per
-  page load.
-- No Firefox or WebKit. Only Chromium is launched.
-- No external link checking, no JavaScript-rendered link discovery, and no
-  multi-step browser journeys. Each page is loaded once per viewport.
-- No authenticated API flows, no fixtures shared between contract cases, and no
-  request chaining.
-- No hosted dashboard, run history, trend graphs or notifications. Reports are
-  files.
-- No YAML, environment interpolation or secret expansion in the config. JSON
-  only.
-- No parallel execution of targets or pages. Only the HTTP link checks use a
-  bounded concurrency pool.
-
 ## Documentation
 
 - [Configuration](https://github.com/Sifr-Dev/Assay/blob/main/docs/configuration.md): every field, default and precedence rule.
 - [Architecture](https://github.com/Sifr-Dev/Assay/blob/main/docs/architecture.md): process, driver and check lifecycle, and the reporting model.
 - [Verification](https://github.com/Sifr-Dev/Assay/blob/main/docs/verification.md): the test suite, the fixture matrix and the CI commands.
-- [Limits](https://github.com/Sifr-Dev/Assay/blob/main/docs/limits.md): browser matrix, flakiness, axe-core coverage and other boundaries.
 - [Exit codes](https://github.com/Sifr-Dev/Assay/blob/main/docs/exit-codes.md): the complete exit-code contract.
 - [Arabic documentation](https://github.com/Sifr-Dev/Assay/blob/main/docs/ar/): the same deep documents in Arabic.
 
