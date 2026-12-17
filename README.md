@@ -322,4 +322,4 @@ assay.config.json   working config with fixture, broken and live profiles
 
 ## License
 
-MIT (c) 2026 Mohamed Salahy. See [LICENSE](LICENSE).
+MIT (c) 2026 Mohamed Salahi. See [LICENSE](LICENSE).
