@@ -78,7 +78,7 @@
     },
     {
       "name": "live-site",
-      "baseUrl": "https://sifr.is-a.dev",
+      "baseUrl": "https://salahi.dev",
       "paths": ["/"],
       "viewports": [{ "name": "desktop", "width": 1280, "height": 800 }],
       "timeoutMs": 90000,

@@ -130,7 +130,7 @@ directories. The job has no network dependency beyond dependency and browser
 installation.
 
 `.github/workflows/live.yml` is manual only. It runs the optional live profile
-against `https://sifr.is-a.dev`, tolerates failure with `continue-on-error`, and
+against `https://salahi.dev`, tolerates failure with `continue-on-error`, and
 uploads the report. It does not gate `main`.
 
 ## Packaging

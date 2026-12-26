@@ -131,7 +131,7 @@ bun run src/cli.ts links --profile fixture --out .assay/fixture-links
 المهمة على شبكة أبعد من تثبيت التبعيات والمتصفح.
 
 `.github/workflows/live.yml` يدوي فقط. يشغّل الملف الشخصي الحي الاختياري على
-`https://sifr.is-a.dev`، ويتسامح مع الفشل بـ`continue-on-error`، ويرفع التقرير.
+`https://salahi.dev`، ويتسامح مع الفشل بـ`continue-on-error`، ويرفع التقرير.
 ولا يبوّب `main`.
 
 ## التغليف

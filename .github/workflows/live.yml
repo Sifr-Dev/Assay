@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   live:
-    name: optional live run against sifr.is-a.dev
+    name: optional live run against salahi.dev
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

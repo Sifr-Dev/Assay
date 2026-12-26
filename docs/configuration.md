@@ -167,7 +167,7 @@ The repository defines three profiles:
 | --- | --- | --- |
 | `fixture` | `fixture` | Local pass: three clean pages at two viewports, plus the mock API contract. |
 | `broken` | `fixture-broken` | Deliberate fail: one page carrying each detectable defect. Exits `1`. |
-| `live` | `live-site` | Optional network run against `https://sifr.is-a.dev`. |
+| `live` | `live-site` | Optional network run against `https://salahi.dev`. |
 
 ## Commands and options
 
